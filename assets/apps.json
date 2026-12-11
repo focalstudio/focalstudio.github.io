@@ -253,7 +253,7 @@
       "appStoreUrl": null,
       "playStoreUrl": null,
       "betaUrl": null,
-      "privacyUrl": null,
+      "privacyUrl": "privacy-vestia.html",
       "releasedAt": null,
       "featured": false,
       "description": "Set your allocation targets, import your broker's statement each month, and let Vestia keep you to your own rules.",

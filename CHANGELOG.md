@@ -2,6 +2,11 @@
 
 All notable changes to this repository will be documented in this file.
 
+## 2026-12-11
+
+### Added
+- `privacy-vestia.html`: Vestia's privacy policy (from `vestia-ios` `docs/privacy.md`), in the privacy shell. The vestia entry in `assets/apps.json` links to it, and `sitemap.xml` lists it. The Vestia paywall links here.
+
 ## 2026-11-19
 
 ### Changed
