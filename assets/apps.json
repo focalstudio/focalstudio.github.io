@@ -12,7 +12,7 @@
       "description": "Every timer you complete earns you a new creature. Beat procrastination one Pomodoro at a time.",
       "status": "released",
       "color": "#E8B48F",
-      "icon": "assets/app-icons/wildfocus.jpeg",
+      "icon": "assets/app-icons/wildfocus.webp",
       "platforms": [
         "ios",
         "android"
@@ -118,7 +118,7 @@
       "tagline": "From recipe to shopping list in one tap.",
       "status": "coming-soon",
       "color": "#4E9A6E",
-      "icon": "assets/app-icons/mealcart.png",
+      "icon": "assets/app-icons/mealcart.webp",
       "platforms": [
         "ios",
         "android"
@@ -185,7 +185,7 @@
       "description": "Pick the apps and sites that pull you away, set the hours you want to protect, and StayLock keeps them closed until the time is up.",
       "status": "coming-soon",
       "color": "#2F7BFF",
-      "icon": "assets/app-icons/staylock.png",
+      "icon": "assets/app-icons/staylock.webp",
       "platforms": [
         "ios",
         "android"
@@ -239,11 +239,11 @@
     {
       "slug": "vestia",
       "repo": "vestia-portfolio-manager",
-      "name": "Vestia",
+      "name": "Valtaur",
       "tagline": "Rules-based investing discipline for long-term investors.",
       "status": "coming-soon",
       "color": "#5B8CF5",
-      "icon": "assets/app-icons/vestia.png",
+      "icon": "assets/app-icons/vestia.webp",
       "platforms": [
         "ios",
         "android"
@@ -256,7 +256,7 @@
       "privacyUrl": "privacy-vestia.html",
       "releasedAt": null,
       "featured": false,
-      "description": "Set your allocation targets, import your broker's statement each month, and let Vestia keep you to your own rules.",
+      "description": "Set your allocation targets, import your broker's statement each month, and let Valtaur keep you to your own rules.",
       "detail": {
         "features": [
           {
@@ -298,62 +298,12 @@
       }
     },
     {
-      "slug": "tick",
-      "name": "Tick",
-      "tagline": "A beautiful clock for your desk",
-      "status": "coming-soon",
-      "color": "#5B6CE8",
-      "icon": "assets/app-icons/tick.png",
-      "platforms": [
-        "ios",
-        "android"
-      ],
-      "bundleId": "com.focalstudio.tick",
-      "androidPackage": "com.focalstudio.tick",
-      "appStoreUrl": null,
-      "playStoreUrl": null,
-      "betaUrl": null,
-      "privacyUrl": "privacy-tick.html",
-      "releasedAt": null,
-      "featured": false,
-      "description": "Ultralight numerals, live seconds and a colour wash that follows the time of day, made to sit on your desk.",
-      "detail": {
-        "features": [
-          {
-            "icon": "🕰️",
-            "title": "A calm, big clock",
-            "text": "Ultralight numerals sized to be read from across the room, with live seconds in Tick's indigo."
-          },
-          {
-            "icon": "🔁",
-            "title": "12 or 24-hour",
-            "text": "Tap the clock to switch formats."
-          },
-          {
-            "icon": "📅",
-            "title": "Today's date",
-            "text": "The full date sits quietly beneath the time."
-          },
-          {
-            "icon": "🌅",
-            "title": "Time-of-day tint",
-            "text": "A gentle wash of colour that shifts with the phase of the day."
-          },
-          {
-            "icon": "🌗",
-            "title": "Dark mode",
-            "text": "Follows your system appearance, or set it yourself."
-          }
-        ]
-      }
-    },
-    {
       "slug": "ghostset",
       "name": "GhostSet",
       "tagline": "Your last workout is the one to beat.",
       "status": "coming-soon",
       "color": "#E8562A",
-      "icon": "assets/app-icons/ghostset.png",
+      "icon": "assets/app-icons/ghostset.webp",
       "platforms": [
         "ios"
       ],

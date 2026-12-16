@@ -6,7 +6,7 @@
 
 /* ── 1. Tokens ──────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
+  color-scheme: dark light;
 
   --bg:          #0B0B0D;
   --bg-raise:    #101013;
@@ -36,6 +36,62 @@
   --mono:   "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Translucent layers: white on dark, ink on light */
+  --tint-a:      rgba(255, 255, 255, 0.02);
+  --tint-b:      rgba(255, 255, 255, 0.05);
+  --tint-c:      rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.32);
+  --ring:        rgba(255, 255, 255, 0.10);
+  --tint-num:    rgba(255, 255, 255, 0.14);
+  --nav-bg:      rgba(11, 11, 13, 0.72);
+  --nav-bg-solid: rgba(11, 11, 13, 0.97);
+  --store-hover: #fff;
+  --grain:       0.05;
+
+  /* Type scale (fluid, 1.2 ratio) and spacing */
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.85rem);
+  --step-0:  1rem;
+  --step-1:  clamp(1.06rem, 1.02rem + 0.2vw, 1.2rem);
+  --step-2:  clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-3:  clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --space-s: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+  --space-m: clamp(1.25rem, 1.1rem + 0.75vw, 1.75rem);
+  --space-l: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+}
+
+/* Light theme: follows the system setting. The lens stays dark on purpose, like a real one. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:          #F6F6F2;
+    --bg-raise:    #FFFFFF;
+    --surface:     #FFFFFF;
+    --surface-2:   #EFEFEA;
+    --border:      rgba(11, 11, 13, 0.10);
+    --border-strong: rgba(11, 11, 13, 0.20);
+    --text:        #121214;
+    --muted:       #55555E;
+    --subtle:      #6A6A74;
+
+    --accent:      #17794A;
+    --accent-ink:  #FFFFFF;
+    --accent-glow: rgba(23, 121, 74, 0.28);
+
+    --status-live: #17794A;
+    --status-beta: #8F5A00;
+    --status-soon: #4A55D0;
+
+    --tint-a:      rgba(11, 11, 13, 0.02);
+    --tint-b:      rgba(11, 11, 13, 0.04);
+    --tint-c:      rgba(11, 11, 13, 0.05);
+    --border-hover: rgba(11, 11, 13, 0.36);
+    --ring:        rgba(11, 11, 13, 0.10);
+    --tint-num:    rgba(11, 11, 13, 0.10);
+    --nav-bg:      rgba(246, 246, 242, 0.78);
+    --nav-bg-solid: rgba(246, 246, 242, 0.98);
+    --store-hover: #2A2A30;
+    --grain:       0.025;
+  }
 }
 
 /* ── 2. Reset ───────────────────────────────────────────────── */
@@ -69,7 +125,7 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: var(--grain);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -120,7 +176,7 @@ a:hover { color: var(--accent); }
   align-items: center;
   gap: 0.6rem;
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: var(--step--1);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -149,16 +205,17 @@ a:hover { color: var(--accent); }
 }
 
 .section-title {
-  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
 .section-intro {
   color: var(--muted);
   max-width: 46ch;
-  font-size: 1.05rem;
+  font-size: var(--step-1);
+  text-wrap: pretty;
 }
 
 .serif {
@@ -177,7 +234,7 @@ a:hover { color: var(--accent); }
   z-index: 100;
   backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
-  background: rgba(11, 11, 13, 0.72);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -224,7 +281,7 @@ a:hover { color: var(--accent); }
 }
 
 .nav-links a:hover,
-.nav-links a.active { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.nav-links a.active { color: var(--text); background: var(--tint-c); }
 
 .nav-links a.nav-cta {
   margin-left: 0.4rem;
@@ -283,9 +340,9 @@ a:hover { color: var(--accent); }
 .btn-ghost {
   border-color: var(--border-strong);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--tint-a);
 }
-.btn-ghost:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.05); }
+.btn-ghost:hover { color: var(--text); border-color: var(--border-hover); background: var(--tint-b); }
 
 .btn-arrow { transition: transform 0.25s var(--ease-out); }
 .btn:hover .btn-arrow { transform: translateX(3px); }
@@ -299,7 +356,7 @@ a:hover { color: var(--accent); }
   line-height: 1.1;
   text-align: left;
 }
-.btn-store:hover { color: var(--bg); background: #fff; }
+.btn-store:hover { color: var(--bg); background: var(--store-hover); }
 .btn-store small { display: block; font-size: 0.68rem; font-weight: 500; opacity: 0.7; }
 
 /* Unlinked placeholder (Google Play before launch): same badge, dimmed, inert */
@@ -818,7 +875,7 @@ a:hover { color: var(--accent); }
 
 .lens-step:first-child { grid-column: 1; }
 .lens-step:last-child  { grid-column: 3; }
-.lens-step:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.04); }
+.lens-step:hover { color: var(--text); border-color: var(--border-strong); background: var(--tint-b); }
 
 .lens-hint {
   display: flex;
@@ -914,7 +971,7 @@ a:hover { color: var(--accent); }
 
 .filter[aria-pressed="true"] {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tint-c);
   border-color: var(--border-strong);
 }
 
@@ -927,7 +984,7 @@ a:hover { color: var(--accent); }
 .catalog {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 1rem;
+  gap: var(--space-s);
 }
 
 .app-card {
@@ -936,11 +993,11 @@ a:hover { color: var(--accent); }
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  padding: 1.5rem;
+  padding: var(--space-m);
   border-radius: var(--radius);
   background:
     radial-gradient(420px 220px at 0% 0%, color-mix(in srgb, var(--app-color) 14%, transparent), transparent 70%),
-    linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.005)),
+    linear-gradient(180deg, var(--tint-a), transparent),
     var(--surface);
   border: 1px solid var(--border);
   overflow: hidden;
@@ -975,12 +1032,12 @@ a:hover { color: var(--accent); }
   object-fit: cover;
   background: var(--surface-2);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.10),
+    0 0 0 1px var(--ring),
     0 12px 30px -10px color-mix(in srgb, var(--app-color) 70%, transparent);
 }
 
 .app-card-name {
-  font-size: 1.35rem;
+  font-size: var(--step-2);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -1021,7 +1078,31 @@ a:hover { color: var(--accent); }
 /* Featured card: screenshots peeking in from the right */
 .app-card-peek { display: none; }
 
+/* Screenshot strip: top of each phone screen, cropped */
+.app-card-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  height: 150px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, #000 60%, transparent);
+          mask: linear-gradient(180deg, #000 60%, transparent);
+}
+.app-card-shots img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  object-fit: cover;
+  object-position: top;
+}
+.app-card.is-soon .app-card-shots { opacity: 0.8; }
+
+/* Store badges on released cards */
+.app-card-stores { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.app-card-stores .btn-store { min-height: 46px; padding: 0.4rem 1rem 0.4rem 0.85rem; font-size: 0.9rem; }
+
 @media (min-width: 860px) {
+  .catalog--home .app-card-shots--narrow { display: none; }
   .catalog--home .app-card--featured { padding: 2.25rem 52% 2.25rem 2.25rem; }
   .catalog--home .app-card--featured .app-card-name { font-size: 2.2rem; }
 
@@ -1136,7 +1217,7 @@ a:hover { color: var(--accent); }
   font-size: 2rem;
   font-weight: 600;
   letter-spacing: -0.05em;
-  color: rgba(255, 255, 255, 0.14);
+  color: var(--tint-num);
 }
 
 /* ── 12. Call to action ─────────────────────────────────────── */
@@ -1169,6 +1250,7 @@ a:hover { color: var(--accent); }
 
 /* ── 13. Page header (catalog, contact) ─────────────────────── */
 .page-header {
+  overflow-x: clip;                  /* the compact lens halo bleeds past narrow screens */
   padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
 }
 
@@ -1233,7 +1315,7 @@ a:hover { color: var(--accent); }
   border-radius: 24%;
   object-fit: cover;
   box-shadow:
-    0 0 0 1px rgba(255,255,255,0.12),
+    0 0 0 1px var(--ring),
     0 24px 70px -18px color-mix(in srgb, var(--app-color) 80%, transparent);
 }
 
@@ -1406,7 +1488,7 @@ a:hover { color: var(--accent); }
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: rgba(255,255,255,0.05);
+  background: var(--tint-b);
   border: 1px solid var(--border);
   color: var(--text);
 }
@@ -1563,7 +1645,7 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
     align-items: stretch;
     gap: 0.25rem;
     padding: 0.75rem var(--gutter) 1.25rem;
-    background: rgba(11, 11, 13, 0.97);
+    background: var(--nav-bg-solid);
     border-bottom: 1px solid var(--border);
   }
 

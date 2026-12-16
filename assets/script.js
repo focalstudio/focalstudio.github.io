@@ -133,14 +133,16 @@
     }
 
     var peek = '';
-    var shots = featured && app.detail && app.detail.screenshots;
+    var shots = app.detail && app.detail.screenshots;
     if (shots && shots.length) {
-      peek = '<div class="app-card-peek" aria-hidden="true">' +
-        shots.slice(0, 3).map(function (s) {
-          return '<img src="' + esc(safeUrl(s.src)) + '" alt="" loading="lazy" />';
-        }).join('') +
-      '</div>';
+      var imgs = shots.slice(0, 3).map(function (s) {
+        return '<img src="' + esc(safeUrl(s.src)) + '" alt="" loading="lazy" />';
+      }).join('');
+      /* Strip inside every card that has screenshots; the featured home card swaps it for the tilted peek on wide screens */
+      peek = '<div class="app-card-shots' + (featured ? ' app-card-shots--narrow' : '') + '" aria-hidden="true">' + imgs + '</div>' +
+        (featured ? '<div class="app-card-peek" aria-hidden="true">' + imgs + '</div>' : '');
     }
+    var stores = !soon ? storeButtons(app) : '';
 
     return (
       '<article class="app-card reveal' + (featured ? ' app-card--featured' : '') + (soon ? ' is-soon' : '') + '"' +
@@ -155,11 +157,12 @@
           '<p class="app-card-tagline">' + esc(app.tagline) + '</p>' +
           (featured && app.description ? '<p class="app-card-tagline">' + esc(app.description) + '</p>' : '') +
         '</div>' +
+        peek +
+        (stores ? '<div class="app-card-stores">' + stores + '</div>' : '') +
         '<div class="app-card-footer">' +
           '<div class="chips">' + platforms + '</div>' +
           cta +
         '</div>' +
-        peek +
       '</article>'
     );
   }

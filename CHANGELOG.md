@@ -2,6 +2,22 @@
 
 All notable changes to this repository will be documented in this file.
 
+## 2026-12-16
+
+### Added
+- A light theme that follows the system setting (`prefers-color-scheme`). The lens stays dark. Both themes use new tokens in `assets/styles.css` (type scale, spacing, tints).
+- `favicon.ico`, `site.webmanifest` and 192/512px app icons, made from the aperture mark. All pages link them.
+- App cards show screenshots where an app has them. Released apps show App Store and Google Play badges on the card.
+
+### Changed
+- App icons are now 512px WebP, taken from each app repo (WildFocus, MealCart, GhostSet, Valtaur). StayLock keeps its old icon: no repo to take it from.
+- Vestia is shown as **Valtaur** (new name and icon). The slug stays `vestia`, so URLs and the privacy page do not move.
+- The Open Graph image is regenerated without Tick; `?v=` bumped on every page.
+- Nav and cards use the fluid type scale. The compact lens on `apps.html` no longer widens the page at 375px.
+
+### Removed
+- Tick: its catalog entry, `apps/tick.html`, its icon and its sitemap line. `privacy-tick.html` stays, because the Tick preview build links to it.
+
 ## 2026-12-11
 
 ### Added

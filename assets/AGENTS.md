@@ -14,6 +14,6 @@ Additional guidance for files inside `assets/`.
 - Guard DOM lookups so scripts fail safely on pages that do not use a feature.
 
 ## Assets
-- Store app icon files in `assets/app-icons/`: square, about 384px, under about 150KB.
+- Store app icon files in `assets/app-icons/`: square, 512px WebP, under about 150KB.
 - `apps.json` is also written by bots (`store-watch.yml`, the template's `register-website.yml`). Keep it as 2-space JSON so their diffs stay small.
 - Prefer lightweight SVG or optimized raster assets for shared website UI.
