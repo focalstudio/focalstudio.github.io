@@ -1,0 +1,14 @@
+{
+  "enabledPlugins": {
+    "focal@focalstudio": true
+  },
+  "extraKnownMarketplaces": {
+    "focalstudio": {
+      "source": {
+        "source": "github",
+        "repo": "focalstudio/focal-studio-app-template",
+        "ref": "v1.17.0"
+      }
+    }
+  }
+}
