@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Vestia</title>
-  <meta name="description" content="Privacy Policy for Vestia. What data the app collects, why, and how to delete it." />
+  <title>Privacy Policy — Valtaur</title>
+  <meta name="description" content="Privacy Policy for Valtaur. What stays on your device, what leaves it, and why." />
   <meta name="theme-color" content="#0B0B0D" />
   <style>
     :root {
@@ -218,65 +218,58 @@
   <main id="main" class="wrap">
     <header class="page-head">
       <p class="eyebrow">Privacy policy</p>
-      <h1><span class="swatch" aria-hidden="true"></span>Vestia</h1>
+      <h1><span class="swatch" aria-hidden="true"></span>Valtaur</h1>
       <p class="meta">Last updated December 2026</p>
     </header>
 
     <article class="card">
-          <p>Vestia is a portfolio tracker for long-term investors, made by Focal Studio ("we"). This policy says what the app collects, why, and what you can do about it. </p>
+          <p>Valtaur is a portfolio tracker for long-term investors, made by Focal Studio ("we"). This policy says what the app does with your data, why, and what you can do about it.</p>
           <h2>1. The short version</h2>
           <ul>
-            <li>Your portfolio stays on your device unless you turn on premium sync. To fetch prices, the app sends only ticker symbols to our price service.</li>
-            <li>We never sell your data, and we do not track you across other apps or websites.</li>
-            <li>No ads, no advertising SDKs.</li>
-            <li>Marketing emails only if you tick the opt-in. It starts unticked.</li>
+            <li>Your portfolio stays on your device. The app has no account and no sign-in.</li>
+            <li>To show prices and news, the app sends ticker symbols and search text to our price service. Nothing in the request says who you are.</li>
+            <li>We do not collect or sell your data, and we do not track you across other apps or websites.</li>
+            <li>No ads, no analytics, no crash reports, no marketing emails.</li>
           </ul>
           <h2>2. What stays on your device</h2>
-          <p>Holdings, transactions, theses, review dates, watchlist, checklists and settings are stored on your iPhone. On the free tier only the ticker symbols of your holdings and watchlist leave the device, to fetch prices and news (see "Our price service" below). Quantities, transactions, theses and account details stay on the device.</p>
-          <h2>3. What we collect, and why</h2>
+          <p>Holdings, quantities, transactions, theses, review dates, watchlists, checklists and settings are stored on your iPhone. If you use iCloud or computer backups, Apple's backup of your iPhone can include them.</p>
+          <p>When you import a broker CSV file, the app reads it on your iPhone and never uploads it. Only the ISIN, ticker or name of each stock is sent to our price service, to find its symbol.</p>
+          <h2>3. What leaves your device</h2>
           <table>
-            <thead><tr><th>Data</th><th>When</th><th>Why</th><th>Linked to you</th></tr></thead><tbody>
-            <tr><td>Email address</td><td>You create an account</td><td>Sign-in; product emails only if you opt in</td><td>Yes</td></tr>
-            <tr><td>Account ID</td><td>You create an account</td><td>Sign-in and sync</td><td>Yes</td></tr>
-            <tr><td>Portfolio data (holdings, transactions)</td><td>You turn on premium sync</td><td>Keep your devices in sync</td><td>Yes</td></tr>
-            <tr><td>Crash reports and performance traces</td><td>The app crashes or is slow</td><td>Find and fix bugs</td><td>No</td></tr>
+            <thead><tr><th>Data</th><th>When</th><th>Why</th><th>Kept by us</th></tr></thead><tbody>
+            <tr><td>Ticker symbols of your holdings, watchlists and the stocks you open</td><td>The app loads prices, charts, financials or news</td><td>To answer the request</td><td>Not with anything that identifies you</td></tr>
+            <tr><td>Search text, and the ISIN, ticker or name of an imported stock</td><td>You search or import a file</td><td>To find the symbol</td><td>Not with anything that identifies you</td></tr>
+            <tr><td>Your email address and what you write</td><td>You choose to email us</td><td>To answer you</td><td>In our mailbox</td></tr>
             </tbody></table>
           <p>We do not collect your name, contacts, location, photos, device advertising identifier, or browsing history.</p>
           <h2>4. Service providers</h2>
           <ul>
-            <li><strong>Firebase (Google)</strong>: Authentication for sign-in, and Firestore to store synced portfolio data for premium users. <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
-            <li><strong>Sentry</strong>: crash and error reports. We turn off default personal data (<code>sendDefaultPii = false</code>) and never send portfolio data. <a href="https://sentry.io/privacy/">Sentry's privacy policy</a>.</li>
-            <li><strong>Our price service</strong> (Cloudflare Worker): the app asks it for prices, exchange rates, dividends, financials and news for the ticker symbols of your holdings and watchlist. It does not receive quantities, transactions or account details. Like any web service, Cloudflare sees the IP address of each request; we do not store it or link it to the symbols. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
-            <li><strong>Apple</strong>: purchases and subscriptions go through the App Store. We see only whether you have premium, not your payment details.</li>
+            <li><strong>Our price service</strong> (Cloudflare Worker): the app asks it for prices, exchange rates, dividends, financials and news. It does not receive quantities, transactions or notes. It keeps public market data for a short time, sorted by symbol and not by person. Like any web service, Cloudflare sees the IP address of each request; we do not store it or link it to the symbols. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+            <li><strong>News labels</strong>: our price service sends public news headlines to Cloudflare's AI service to label them positive, negative or neutral. It sends no data about you.</li>
+            <li><strong>Apple</strong>: purchases, subscriptions and offer codes go through the App Store. The app asks Apple on your device whether you have Valtaur Pro. We do not see your payment details.</li>
           </ul>
           <p>News articles open in an in-app Safari view. The publisher's site has its own privacy policy.</p>
-          <h2>5. Marketing emails</h2>
-          <p>The opt-in on sign-up starts unticked. If you tick it we save your choice and the date. You can opt out at any time with the unsubscribe link in any email, or by writing to us.</p>
+          <h2>5. When you contact us</h2>
+          <p>"Contact us" opens an email in your own mail app. It holds the app version and the iOS version, and you can read and change it before you send it. From the import screen you can choose to add the column names of your file. We use your email only to answer you.</p>
           <h2>6. Selling and sharing</h2>
           <p>We do not sell your personal data, and we do not share it with anyone for advertising.</p>
-          <h2>7. How long we keep it</h2>
+          <h2>7. Your choices and rights</h2>
           <ul>
-            <li>Account and synced data: until you delete your account.</li>
-            <li>Crash reports: up to 30 days in Sentry.</li>
+            <li><strong>Erase your data</strong> in Settings, or delete the app to remove everything it stored on your iPhone.</li>
+            <li><strong>Ask us</strong> to delete emails you sent us, or for a copy of them, at the address below. Depending on where you live (for example the EU, UK or California) you may have further rights under local law.</li>
           </ul>
-          <h2>8. Your choices and rights</h2>
-          <ul>
-            <li><strong>Delete your account</strong> in the app. It deletes your synced data and then the account.</li>
-            <li><strong>Stay local</strong>: use Vestia without an account or sync.</li>
-            <li><strong>Ask us</strong> for a copy of your data, or to correct or delete it, at the address below. Depending on where you live (for example the EU, UK or California) you may have further rights under local law.</li>
-          </ul>
-          <h2>9. Children</h2>
-          <p>Vestia is not meant for children under 13, and we do not knowingly collect their data.</p>
-          <h2>10. Changes</h2>
+          <h2>8. Children</h2>
+          <p>Valtaur is not meant for children under 13, and we do not knowingly collect their data.</p>
+          <h2>9. Changes</h2>
           <p>If this policy changes we update the date above, and tell you in the app for any material change.</p>
-          <h2>11. Contact</h2>
+          <h2>10. Contact</h2>
           <p>Questions about this policy or your data: <a href="mailto:focalstudio.apps@gmail.com">focalstudio.apps@gmail.com</a></p>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>Vestia · by <a href="https://focalstudio.github.io">Focal Studio</a></span>
+      <span>Valtaur · by <a href="https://focalstudio.github.io">Focal Studio</a></span>
       <span>© 2026 Focal Studio</span>
     </div>
   </footer>

@@ -2,6 +2,11 @@
 
 All notable changes to this repository will be documented in this file.
 
+## 2026-12-29
+
+### Changed
+- `privacy-vestia.html`: the page now says Valtaur, and the policy matches the first App Store version: no account, Firebase, Sentry or marketing email. It lists what leaves the device. The URL is the same.
+
 ## 2026-12-16
 
 ### Added
