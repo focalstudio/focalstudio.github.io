@@ -116,7 +116,7 @@
       "slug": "mealcart",
       "name": "MealCart",
       "tagline": "From recipe to shopping list in one tap.",
-      "status": "coming-soon",
+      "status": "released",
       "color": "#4E9A6E",
       "icon": "assets/app-icons/mealcart.webp",
       "platforms": [
@@ -125,11 +125,11 @@
       ],
       "bundleId": "com.focalstudio.mealcart",
       "androidPackage": "com.focalstudio.mealcart",
-      "appStoreUrl": null,
+      "appStoreUrl": "https://apps.apple.com/us/app/mealcart-meal-planner/id6781049537",
       "playStoreUrl": null,
       "betaUrl": null,
       "privacyUrl": "privacy-mealcart.html",
-      "releasedAt": null,
+      "releasedAt": "2026-12-23",
       "featured": false,
       "description": "Turn any recipe into a ready-to-shop list in seconds, grouped by aisle.",
       "detail": {
